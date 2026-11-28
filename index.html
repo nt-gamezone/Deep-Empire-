@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#071522">
+  <title>DEEP EMPIRE</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="loading"><div class="loader-mark">DEEP<br>EMPIRE</div><div class="loader-bar"><i></i></div><small>BUILD YOUR ISLAND. RULE THE OCEAN.</small></div>
+  <div id="game">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">◆</span><div><b>DEEP EMPIRE</b><small>ISLAND COMMAND</small></div></div>
+      <div class="resources">
+        <div><span>◆</span><b id="gold">500</b><small>GOLD</small></div>
+        <div><span>▰</span><b id="wood">300</b><small>WOOD</small></div>
+        <div><span>⬡</span><b id="steel">150</b><small>STEEL</small></div>
+        <div><span>◉</span><b id="energy">100</b><small>ENERGY</small></div>
+      </div>
+      <button id="pauseBtn" class="icon-btn" aria-label="Pause">Ⅱ</button>
+    </header>
+
+    <aside class="left-panel">
+      <div class="panel-heading"><span>COMMAND</span><span class="live-dot"></span></div>
+      <button class="nav-btn active" data-tab="build">▦ <span>Build</span></button>
+      <button class="nav-btn" data-tab="army">⚔ <span>Military</span></button>
+      <button class="nav-btn" data-tab="research">⌘ <span>Research</span></button>
+      <button class="nav-btn" data-tab="world">◎ <span>World Map</span></button>
+      <div class="panel-separator"></div>
+      <div class="island-info"><small>YOUR TERRITORY</small><b>NEW HORIZON</b><span>Island level 1</span></div>
+      <div class="progress"><i id="territoryProgress"></i></div>
+      <small class="hint">Drag to rotate · Pinch to zoom · Tap to place</small>
+    </aside>
+
+    <main id="scene-wrap">
+      <div class="mission"><small>ACTIVE MISSION</small><b id="missionTitle">A NEW BEGINNING</b><span id="missionText">Build a town hall to establish your empire.</span></div>
+      <div class="toast" id="toast"></div>
+      <div class="bottom-dock" id="buildDock">
+        <div class="dock-title">CONSTRUCTION <small>SELECT A STRUCTURE</small></div>
+        <div class="build-options">
+          <button class="build-card selected" data-building="townhall"><span class="building-icon">🏛️</span><b>Town Hall</b><small>100 gold · 50 wood</small></button>
+          <button class="build-card" data-building="house"><span class="building-icon">🏠</span><b>Residence</b><small>60 gold · 30 wood</small></button>
+          <button class="build-card" data-building="lumber"><span class="building-icon">🪵</span><b>Lumber Mill</b><small>80 gold · 20 wood</small></button>
+          <button class="build-card" data-building="factory"><span class="building-icon">🏭</span><b>Steel Works</b><small>120 gold · 40 wood</small></button>
+          <button class="build-card" data-building="port"><span class="building-icon">⚓</span><b>Naval Port</b><small>150 gold · 60 wood</small></button>
+          <button class="build-card" data-building="airbase"><span class="building-icon">✈️</span><b>Airbase</b><small>180 gold · 80 wood</small></button>
+        </div>
+      </div>
+      <div class="bottom-dock hidden" id="armyDock">
+        <div class="dock-title">MILITARY COMMAND <small>DEPLOY YOUR FORCES</small></div>
+        <div class="build-options">
+          <button class="build-card" data-unit="patrol"><span class="building-icon">🚤</span><b>Patrol Boat</b><small>100 gold · 30 steel</small></button>
+          <button class="build-card" data-unit="frigate"><span class="building-icon">🚢</span><b>Frigate</b><small>220 gold · 80 steel</small></button>
+          <button class="build-card" data-unit="fighter"><span class="building-icon">🛩️</span><b>Fighter Jet</b><small>250 gold · 60 steel</small></button>
+          <button class="build-card" data-unit="tank"><span class="building-icon">🛡️</span><b>Tank</b><small>180 gold · 70 steel</small></button>
+        </div>
+      </div>
+      <div class="bottom-dock hidden" id="researchDock">
+        <div class="dock-title">RESEARCH TREE <small>UPGRADE YOUR EMPIRE</small></div>
+        <div class="research-list">
+          <button class="research-card" data-research="economy"><b>Ⅰ · Advanced Economy</b><small>Increase resource production · 200 gold</small></button>
+          <button class="research-card" data-research="naval"><b>Ⅱ · Naval Engineering</b><small>Unlock stronger fleets · 250 gold, 80 steel</small></button>
+          <button class="research-card" data-research="aviation"><b>Ⅲ · Aviation</b><small>Improve air force · 300 gold, 100 steel</small></button>
+        </div>
+      </div>
+      <div class="bottom-dock hidden" id="worldDock">
+        <div class="dock-title">WORLD INTELLIGENCE <small>THE ARCHIPELAGO</small></div>
+        <div class="world-info"><b>3 ISLANDS DISCOVERED</b><span>Northwatch · Neutral</span><span>Black Reef · Unknown</span><span>Stormhaven · Hostile</span><button id="exploreBtn">SEND SCOUT SHIP · 100 GOLD</button></div>
+      </div>
+    </main>
+    <div class="right-tools">
+      <button id="dayBtn" class="tool-btn"><span>☀</span><small>DAY / NIGHT</small></button>
+      <button id="cameraBtn" class="tool-btn"><span>⌖</span><small>RESET VIEW</small></button>
+      <button id="attackBtn" class="tool-btn danger"><span>⚔</span><small>RAID ENEMY</small></button>
+    </div>
+    <div class="statusbar"><span><i class="live-dot"></i> SYSTEM ONLINE</span><span id="clock">DAY 01 · 08:00</span><span>VERSION 0.1 PROTOTYPE</span></div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
